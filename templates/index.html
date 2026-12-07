@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>DeployGuard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>DeployGuard<span>.</span></h2>
+        <p>DevOps Deployment Monitor</p>
+    </nav>
+
+    <main>
+        <div class="eyebrow">AUTOMATED SOFTWARE DELIVERY</div>
+
+        <h1>Deployment Overview</h1>
+
+        <p class="subtitle">
+            Continuous Integration. Continuous Delivery.
+            Reliable Software.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <p>Application Version</p>
+                <h2>v{{ version }}</h2>
+            </div>
+
+            <div class="card">
+                <p>Application Status</p>
+
+                {% if healthy %}
+                <h2 class="healthy">Healthy</h2>
+                {% else %}
+                <h2 class="unhealthy">Unhealthy</h2>
+                {% endif %}
+            </div>
+
+            <div class="card">
+                <p>Environment</p>
+                <h2>Development</h2>
+            </div>
+
+        </div>
+
+        <section class="panel">
+            <h2>CI/CD Architecture</h2>
+
+            <div class="pipeline">
+                <div>GitHub</div>
+                <span>→</span>
+                <div>Jenkins</div>
+                <span>→</span>
+                <div>Docker</div>
+                <span>→</span>
+                <div>Health Check</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Application Endpoints</h2>
+
+            <a href="/health">Health Check API →</a>
+            <a href="/api/version">Version API →</a>
+        </section>
+
+        <footer>
+            DeployGuard | CSV210 — DevOps and AI Overview
+            <br>
+            Developed by Campborn Huembi
+        </footer>
+
+    </main>
+
+</body>
+</html>
