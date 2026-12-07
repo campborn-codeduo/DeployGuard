@@ -3,7 +3,7 @@ from flask import Flask, render_template, jsonify
 
 app = Flask(__name__)
 
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 
 
 def is_healthy():
