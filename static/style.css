@@ -850,3 +850,45 @@ footer {
         transition: none !important;
     }
 }
+
+/* =========================================
+   PENDING HEALTH CHECK STATE
+   ========================================= */
+
+   .health-card.pending {
+    background: var(--panel);
+    border-color: var(--border);
+}
+
+.health-card.pending h2 {
+    color: var(--muted);
+    font-size: clamp(22px, 2.2vw, 30px);
+}
+
+.health-card.pending svg {
+    color: var(--muted);
+}
+
+.pending .dot,
+.neutral .dot {
+    background: #94a3b8;
+    box-shadow: 0 0 0 5px #94a3b820;
+}
+
+.badge.pending {
+    color: #b2c9da;
+    background: #25394a;
+    border: 1px solid #394f61;
+}
+
+.live-stage.pending .stage-status {
+    color: var(--muted);
+}
+
+.live-stage.pending .stage-line {
+    background: #58738b;
+}
+
+.json-box {
+    transition: color 0.2s ease;
+}

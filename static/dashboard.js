@@ -77,7 +77,13 @@
             'http-status'
         ].forEach(id => {
 
-            $(id).classList.remove('good', 'bad');
+            $(id).classList.remove(
+                'good',
+                'bad',
+                'pending',
+                'neutral'
+            );
+            
             $(id).classList.add(state);
 
         });
@@ -115,6 +121,11 @@
 
         $('stage-health').textContent =
             healthy ? '✓ Passed' : '× Failed';
+
+            $('stage-summary').textContent =
+    healthy
+        ? 'Health check passed'
+        : 'Health check failed';
 
 
         // Update HTTP status code
@@ -186,8 +197,44 @@
 
         button.disabled = true;
 
-        button.querySelector('span').textContent =
-            'Checking…';
+button.querySelector('span').textContent =
+    'Checking…';
+
+$('global-label').textContent =
+    'Verifying application';
+
+$('health-label').textContent =
+    'Checking…';
+
+$('health-detail').textContent =
+    'Sending request to health endpoint';
+
+$('stage-health').textContent =
+    'Checking…';
+
+$('stage-summary').textContent =
+    'Health check in progress';
+
+$('http-status').textContent =
+    'Requesting…';
+
+$('json-box').textContent =
+    '// Sending GET request to /health...';
+
+$('response-note').textContent =
+    'Checking application health...';
+
+[
+    'global-status',
+    'health-card',
+    'health-stage',
+    'http-status'
+].forEach(id => {
+
+    $(id).classList.remove('good', 'bad');
+    $(id).classList.add('pending');
+
+});
 
 
         // Configure a five-second request timeout
@@ -294,14 +341,6 @@
     // INITIALISE JSON RESPONSE PANEL
     // =========================================
 
-    try {
-
-        renderJSON(JSON.parse(code.textContent));
-
-    } catch (_) {
-
-        // Keep the original server-rendered response.
-
-    }
+   
 
 })();

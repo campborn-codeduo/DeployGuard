@@ -44,12 +44,16 @@
             class="badge {{ 'good' if healthy else 'bad' }}"
             role="status">
 
-        <span class="dot"></span>
-
-        <span id="global-label">
-          {{ 'Application operational' if healthy else 'Application unhealthy' }}
-        </span>
-
+            <span id="global-status"
+            class="badge neutral"
+            role="status">
+      
+          <span class="dot"></span>
+      
+          <span id="global-label">
+              Health not verified
+          </span>
+      
       </span>
 
     </div>
