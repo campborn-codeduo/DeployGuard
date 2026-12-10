@@ -1,83 +1,373 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>DeployGuard</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+  <title>DeployGuard — Deployment Overview</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
 </head>
+
 <body>
 
-    <nav>
-        <h2>DeployGuard<span>.</span></h2>
-        <p>DevOps Deployment Monitor</p>
-    </nav>
+  <!-- Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
 
-    <main>
-        <div class="eyebrow">AUTOMATED SOFTWARE DELIVERY</div>
+      <a class="brand" href="#overview">
+
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3 20 6v6c0 4.5-3.7 7.7-8 9-4.3-1.3-8-4.5-8-9V6l8-3Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+
+        <span>
+          <strong>DeployGuard</strong>
+          <small>DevOps Deployment Monitor</small>
+        </span>
+
+      </a>
+
+      <nav aria-label="Dashboard sections">
+        <a class="active" href="#overview">Overview</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#endpoints">Endpoints</a>
+      </nav>
+
+      <span id="global-status"
+            class="badge {{ 'good' if healthy else 'bad' }}"
+            role="status">
+
+        <span class="dot"></span>
+
+        <span id="global-label">
+          {{ 'Application operational' if healthy else 'Application unhealthy' }}
+        </span>
+
+      </span>
+
+    </div>
+  </header>
+
+
+  <main class="shell" id="overview">
+
+    <!-- Introduction Section -->
+    <section class="intro">
+
+      <div>
+        <p class="eyebrow">Automated software delivery</p>
 
         <h1>Deployment Overview</h1>
 
-        <p class="subtitle">
-            Continuous Integration. Continuous Delivery.
-            Reliable Software.
+        <p class="muted subtitle">
+          Continuous Integration. Continuous Delivery.
+          Reliable Software.
         </p>
+      </div>
 
-        <div class="cards">
+      <div class="actions">
 
-            <div class="card">
-                <p>Application Version</p>
-                <h2>v{{ version }}</h2>
-            </div>
+        <a class="button secondary" href="#endpoints">
+          <span aria-hidden="true">&lt; &gt;</span>
+          View API endpoints
+        </a>
 
-            <div class="card">
-                <p>Application Status</p>
+        <button class="button primary"
+                id="check-button"
+                type="button">
 
-                {% if healthy %}
-                <h2 class="healthy">Healthy</h2>
-                {% else %}
-                <h2 class="unhealthy">Unhealthy</h2>
-                {% endif %}
-            </div>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 1-2.4-5.7L21 8M21 3v5h-5"/>
+          </svg>
 
-            <div class="card">
-                <p>Environment</p>
-                <h2>Development</h2>
-            </div>
+          <span>Run health check</span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- Application Status Cards -->
+    <section class="metrics" aria-label="Deployment status">
+
+      <!-- Application Version -->
+      <article class="panel metric">
+
+        <div class="metric-label">
+          Application version
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h8l10 10-8 8L3 11V3Z"/>
+            <circle cx="7.5" cy="7.5" r="1"/>
+          </svg>
 
         </div>
 
-        <section class="panel">
-            <h2>CI/CD Architecture</h2>
+        <h2 class="version" id="version-value">
+          v{{ version }}
+        </h2>
 
-            <div class="pipeline">
-                <div>GitHub</div>
-                <span>→</span>
-                <div>Jenkins</div>
-                <span>→</span>
-                <div>Docker</div>
-                <span>→</span>
-                <div>Health Check</div>
-            </div>
-        </section>
+        <p class="muted">Currently served version</p>
 
-        <section class="panel">
-            <h2>Application Endpoints</h2>
+      </article>
 
-            <a href="/health">Health Check API →</a>
-            <a href="/api/version">Version API →</a>
-        </section>
 
-        <footer>
-            DeployGuard | CSV210 — DevOps and AI Overview
-            <br>
-            Developed by Campborn Huembi
-        </footer>
+      <!-- Application Health -->
+      <article id="health-card"
+               class="panel metric health-card {{ 'good' if healthy else 'bad' }}">
 
-    </main>
+        <div class="metric-label">
+
+          Application status
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12h5l3-9 4 18 3-9h5"/>
+          </svg>
+
+        </div>
+
+        <h2 id="health-title">
+
+          <span class="dot"></span>
+
+          <span id="health-label">
+            {{ 'Healthy' if healthy else 'Unhealthy' }}
+          </span>
+
+        </h2>
+
+        <p class="muted" id="health-detail">
+          {{ 'Health check passing' if healthy else 'Health check failing' }}
+        </p>
+
+      </article>
+
+
+      <!-- Environment -->
+      <article class="panel metric">
+
+        <div class="metric-label">
+
+          Environment
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="7" rx="2"/>
+            <rect x="3" y="14" width="18" height="7" rx="2"/>
+          </svg>
+
+        </div>
+
+        <h2 id="environment-value">
+          {{ environment | title }}
+        </h2>
+
+        <div class="env-list"
+             aria-label="Environment labels, not switches">
+
+          {% for name in ['development', 'staging', 'production'] %}
+
+          <span class="env {{ 'selected' if environment == name else '' }}"
+                data-env="{{ name }}">
+
+            {{ name | title }}
+
+          </span>
+
+          {% endfor %}
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- CI/CD Architecture -->
+    <section class="panel pipeline" id="pipeline">
+
+      <div class="section-head">
+
+        <div>
+          <h2>CI/CD Architecture</h2>
+
+          <p class="muted">
+            Every push follows this path to a verified deployment.
+          </p>
+        </div>
+
+        <span class="badge neutral" id="stage-summary">
+          4 stages · 1 live check
+        </span>
+
+      </div>
+
+
+      <div class="stages">
+
+        {% for title, description in [
+          ('GitHub', 'Source control · push triggers build'),
+          ('Jenkins', 'Build, test and orchestrate'),
+          ('Docker', 'Package and run the container'),
+          ('Health Check', 'Verify the live deployment')
+        ] %}
+
+        <article
+          class="stage {{ 'live-stage good' if loop.last and healthy else 'live-stage bad' if loop.last else '' }}"
+          {% if loop.last %}id="health-stage"{% endif %}>
+
+          <div class="stage-top">
+
+            <span class="stage-number">
+              0{{ loop.index }}
+            </span>
+
+            {% if loop.last %}
+
+            <span id="stage-health" class="stage-status">
+              {{ '✓ Passed' if healthy else '× Failed' }}
+            </span>
+
+            {% else %}
+
+            <span class="stage-status neutral-text">
+              Workflow
+            </span>
+
+            {% endif %}
+
+          </div>
+
+          <h3>{{ title }}</h3>
+
+          <p class="muted">
+            {{ description }}
+          </p>
+
+          <div class="stage-line" aria-hidden="true"></div>
+
+        </article>
+
+        {% endfor %}
+
+      </div>
+
+      <p class="pipeline-note muted">
+        Architecture view · GitHub, Jenkins and Docker
+        stage results are not connected to live Jenkins data.
+      </p>
+
+    </section>
+
+
+    <!-- Application Endpoints -->
+    <section class="endpoint-grid"
+             id="endpoints"
+             aria-label="Application endpoints">
+
+      <article class="panel endpoint-list">
+
+        <h2>Application Endpoints</h2>
+
+        <p class="muted">
+          Machine-readable checks used by the pipeline
+        </p>
+
+
+        <!-- Health Check API -->
+        <a class="endpoint"
+           href="{{ url_for('health') }}"
+           target="_blank"
+           rel="noopener">
+
+          <span class="method">GET</span>
+
+          <span>
+            <strong>Health Check API</strong>
+            <code>/health</code>
+          </span>
+
+          <span class="external" aria-hidden="true">
+            ↗
+          </span>
+
+        </a>
+
+
+        <!-- Version API -->
+        <a class="endpoint"
+           href="/version"
+           target="_blank"
+           rel="noopener">
+
+          <span class="method">GET</span>
+
+          <span>
+            <strong>Version API</strong>
+            <code>/version</code>
+          </span>
+
+          <span class="external" aria-hidden="true">
+            ↗
+          </span>
+
+        </a>
+
+      </article>
+
+
+      <!-- API Response Panel -->
+      <article class="panel response-panel">
+
+        <div class="section-head response-head">
+
+          <code>GET /health</code>
+
+          <span id="http-status"
+                class="badge {{ 'good' if healthy else 'bad' }}">
+
+            {{ '200 OK' if healthy else '503 Service Unavailable' }}
+
+          </span>
+
+        </div>
+
+        <pre class="json-box"
+             id="json-box"
+             aria-live="polite">{{ health_data | tojson(indent=2) }}</pre>
+
+        <p class="muted response-note" id="response-note">
+          Health response at page load.
+          Run health check to refresh.
+        </p>
+
+      </article>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+      <span>
+        DeployGuard · CSV210 — DevOps and AI Overview
+      </span>
+
+      <span>
+        Developed by Campborn Huembi
+      </span>
+
+    </footer>
+
+  </main>
 
 </body>
 </html>
